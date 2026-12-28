@@ -1,0 +1,28 @@
+# Packages and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Secrets: only the .env.example files belong on GitHub
+.env
+.env.*
+!.env.example
+.server.json
+
+# Database backups
+backups/
+*.dump
+
+# Video engine: videos, models and Python files
+engine/.venv/
+engine/data/
+engine/models/
+engine/music/*.mp3
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# Logs and packed files
+*.log
+vidzzora-server.tgz
