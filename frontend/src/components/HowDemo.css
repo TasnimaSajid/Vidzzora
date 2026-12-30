@@ -1,0 +1,182 @@
+/* How it works, scroll-driven demo (motion audit M4, 21 Dec 2026). --p: 0 to 1 through .hwd-run, four screens tall;
+   the stage is pinned with sticky while the page scrolls the other three. Phases of --p: script 0.02-0.2, paintings
+   0.24-0.5, moving shot 0.54-0.68, YouTube card 0.8-0.9. Only opacity, transform and clip-path change. */
+.hwd-run {
+  --p: 0;
+  position: relative;
+  height: 400svh;
+  margin-top: 24px;
+}
+.hwd-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: center;
+}
+.hwd-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.hwd-steps li {
+  opacity: 0.32;
+  transition: opacity 0.4s ease;
+}
+.hwd-steps li.is-on {
+  opacity: 1;
+}
+.hwd-steps h3 {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.1;
+}
+.hwd-steps .hw-text {
+  margin: 8px 0 0;
+  max-width: 30em;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+  display: none;
+}
+.hwd-steps li.is-on .hw-text {
+  display: block;
+}
+.hwd-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-height: calc(100svh - 120px);
+  justify-self: end;
+  width: min(100%, calc((100svh - 120px) * 1.6));
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(29, 28, 26, 0.06), 0 30px 60px -36px rgba(29, 28, 26, 0.35);
+}
+
+/* Script: the lines arrive one after another, then the panel gives way to the paintings. */
+.hwd-script {
+  position: absolute;
+  inset: 0;
+  padding: clamp(24px, 3vw, 40px);
+  overflow: hidden;
+  opacity: calc(1 - clamp(0, (var(--p) - 0.21) / 0.04, 1));
+}
+.hwd-script .hw-lines li {
+  --a: clamp(0, (var(--p) - 0.02 - var(--i) * 0.028) / 0.03, 1);
+  opacity: var(--a);
+  transform: translate3d(0, calc((1 - var(--a)) * 10px), 0);
+}
+
+/* Paintings: each tile shows its line first, then the painting fades up over it. */
+.hwd-grid {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+  background: #121214;
+  opacity: clamp(0, (var(--p) - 0.21) / 0.04, 1);
+}
+.hwd-grid li {
+  --a: clamp(0, (var(--p) - 0.24 - var(--i) * 0.03) / 0.03, 1);
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1f1e24;
+  opacity: var(--a);
+  transform: scale(calc(0.9 + 0.1 * var(--a)));
+}
+.hwd-line {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.8);
+}
+.hwd-grid img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: clamp(0, (var(--p) - 0.29 - var(--i) * 0.03) / 0.04, 1);
+}
+.hwd-grid .hw-n {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  color: #fff;
+  font-size: 11px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* The moving shot opens out of the fifth tile (middle of the bottom row) to fill the stage, then shrinks away into
+   the YouTube card. */
+.hwd-shot {
+  --k: clamp(0, (var(--p) - 0.54) / 0.14, 1);
+  --m: clamp(0, (var(--p) - 0.8) / 0.1, 1);
+  --q: calc(1 - var(--k));
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(clamp(0, (var(--p) - 0.52) / 0.02, 1) * (1 - var(--m)));
+  clip-path: inset(calc(var(--q) * 50% + var(--q) * 4px) calc(var(--q) * 33.333% + var(--q) * 4px) calc(var(--q) * 8px) calc(var(--q) * 33.333% + var(--q) * 4px) round 12px);
+  transform: translate3d(0, calc(var(--m) * -6%), 0) scale(calc(1 - var(--m) * 0.28));
+}
+.hwd-shot video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* The YouTube card that plays the finished film. Clickable only once it is the step on show. */
+.hwd-yt {
+  --m: clamp(0, (var(--p) - 0.79) / 0.11, 1);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f1eee7;
+  opacity: var(--m);
+  pointer-events: none;
+}
+.hwd-yt.is-on {
+  pointer-events: auto;
+}
+.hwd-yt-card {
+  width: 72%;
+  transform: translate3d(0, calc((1 - var(--m)) * 16px), 0);
+}
+.hwd-yt-card > :first-child {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.hwd-yt-meta {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.hwd-yt-meta p {
+  margin: 0;
+}
+.hwd-yt-meta .hwd-yt-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}

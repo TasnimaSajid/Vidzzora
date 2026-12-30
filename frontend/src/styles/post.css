@@ -1,0 +1,117 @@
+/* The YouTube details form and the post panel on a finished video. */
+.yt-head,
+.yt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.yt-head {
+  justify-content: space-between;
+  min-height: 36px;
+  margin-bottom: 12px;
+}
+.yt .textarea {
+  line-height: 1.6;
+}
+.yt .note > div {
+  color: var(--text-2);
+}
+.yt-thumbs,
+.yt-choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.yt-thumbs legend,
+.yt-choice legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.yt-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.yt-thumb {
+  position: relative;
+  cursor: pointer;
+}
+.yt-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  outline: 1px solid var(--line);
+}
+.yt-thumb input,
+.yt-choice input {
+  position: absolute;
+  opacity: 0;
+}
+.yt-thumb input:checked + img {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.yt-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.yt-choice label {
+  position: relative;
+  flex: 1 1 auto;
+}
+.yt-choice span {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-ctl);
+  font-size: 0.875rem;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.yt-choice input:checked + span {
+  border-color: var(--text);
+  color: var(--text);
+}
+.yt-choice input:focus-visible + span,
+.yt-thumb input:focus-visible + img {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.yt-choice p {
+  flex-basis: 100%;
+}
+
+/* The user's own picture on a thumbnail (28 Dec 2026). */
+.yt-thumb-own {
+  position: absolute;
+  /* Bottom right: the words sit on the left of a thumbnail. */
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.78);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.yt-own {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.yt-own p {
+  flex-basis: 100%;
+  margin: 0;
+}

@@ -1,0 +1,31 @@
+.slide-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+.slide-mono {
+  font-family: var(--font-mono);
+  white-space: pre;
+}
+.slide-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: zoom-in;
+}
+.slide-open:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+.slide-large {
+  overflow: hidden;
+  border-radius: var(--r-m);
+}
+.slide-large.portrait {
+  width: min(100%, 36vh);
+  margin-inline: auto;
+}

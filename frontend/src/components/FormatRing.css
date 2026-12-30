@@ -1,0 +1,145 @@
+/* The formats ring on the landing page (25 Dec 2026). The ring itself is drawn by WarpCarousel (.warp in site.css). */
+.fr {
+  margin-top: 24px;
+}
+.fr-stage {
+  position: relative;
+  height: min(clamp(440px, 78svh, 860px), max(440px, 115vw));
+}
+.fr-hit {
+  position: absolute;
+  visibility: hidden;
+  transition: background 0.2s ease;
+}
+.fr-hit:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+/* The card that opens, laid over the painted front card. At rest it is unseen and lines up with the painting under it;
+   it shows the moment it opens and leaves only once it has closed again. While the ring turns it is gone at once. */
+.fr-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.18s ease 0.75s,
+    visibility 0s 0.95s,
+    width 0.7s ease-in-out,
+    height 0.7s ease-in-out;
+}
+.fr-face[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0s,
+    visibility 0s,
+    width 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+    height 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.fr-face.is-turning {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+.fr-face .morph {
+  border-radius: calc(13 * var(--u));
+  background: var(--bg-2);
+}
+.fr-face .morph-ghost-a {
+  padding: calc(18 * var(--u)) calc(16 * var(--u)) calc(17 * var(--u));
+}
+.fr-face .morph-ghost-a .morph-head {
+  gap: calc(10 * var(--u));
+}
+.fr-face .morph-ghost-a .morph-gbtn {
+  height: calc(25 * var(--u));
+  padding: 0 calc(10 * var(--u));
+}
+.fr-face .morph-t {
+  font-family: var(--font-ui, 'Inter', system-ui, sans-serif);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.fr-face .morph-inkd :is(.morph-t, .morph-sv) {
+  color: var(--text);
+}
+.fr-face .morph-inkd :is(.morph-a, .morph-sl),
+.fr-face .morph-syn {
+  color: var(--text-2);
+}
+.fr-face .morph-btn > .morph-solid,
+.fr-face .morph-btn:hover > .morph-solid {
+  background: #f4f2ee;
+}
+.fr-face .morph-bl {
+  transition: color 0.25s ease 0.2s;
+}
+.fr-face .morph[data-open='true'] .morph-bl {
+  color: #0a0a0b;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fr-face,
+  .fr-face[data-open='true'] {
+    transition: none;
+  }
+}
+.fr-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+/* The play button hangs on the right; the same room on the left keeps the dots under the middle of the card. */
+@media (min-width: 360px) {
+  .fr-bar {
+    padding-left: 52px;
+  }
+}
+.fr-ctl {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--bg-1);
+  color: var(--text);
+  cursor: pointer;
+}
+.fr-ctl:hover {
+  background: var(--bg-2);
+}
+.fr-dots {
+  display: flex;
+}
+.fr-dots button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.fr-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 7px;
+  background: rgba(244, 242, 238, 0.32);
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+.fr-dots [aria-current='true'] span {
+  width: 20px;
+  background: #f4f2ee;
+}
+@media (max-width: 480px) {
+  .fr-dots button {
+    width: 24px;
+  }
+}

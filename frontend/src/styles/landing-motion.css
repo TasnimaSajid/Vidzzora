@@ -1,0 +1,186 @@
+/* Landing page motion (motion audit, 21 Dec 2026; the audit is the "Vidzzora landing page motion audit" doc).
+   Variables come from src/hooks/useScrollFx.ts: --e (0 to 1) as a block enters, --p through a pinned run, --mx/--my
+   for the mouse. With reduced motion none of them is set and everything below rests in its finished state. */
+
+.lp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- M7: headlines rise once from behind a mask ---- */
+.lp3-h2.rv,
+.end3-h.rv {
+  clip-path: inset(0 0 -0.2em 0);
+}
+.lp3-h2.rv:not(.is-in),
+.end3-h.rv:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 0.6em, 0);
+  clip-path: inset(0 0 100% 0);
+}
+.lp3-h2.rv.is-in,
+.end3-h.rv.is-in {
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    clip-path 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---- 25 Dec: the parts around a headline follow it in, one after another (set up in LandingPage.tsx) ---- */
+.mv:not(.is-in) {
+  opacity: 0;
+  translate: 0 26px;
+  filter: blur(6px);
+}
+.mv.is-in {
+  transition:
+    opacity 0.8s ease var(--d, 0s),
+    translate 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
+    filter 0.8s ease var(--d, 0s);
+}
+/* An answer opens softly instead of snapping. */
+.faq3-list details[open] > p {
+  animation: faq-open 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq3-list details[open] > p {
+    animation: none;
+  }
+}
+
+/* ---- M2: one shared reveal for framed media ---- */
+.rv-frame {
+  --e: 1;
+  clip-path: inset(calc((1 - var(--e)) * 6%) round 24px);
+}
+.rv-frame > img,
+.rv-frame > video {
+  transform: scale(calc(1 + (1 - var(--e)) * 0.1));
+}
+.sc-pic.is-on {
+  transform: scale(calc(1.1 + (1 - var(--e)) * 0.08));
+}
+
+/* ---- M3: the line arrives word by word with its painting ---- */
+.sc-line {
+  animation: none;
+}
+.sc-line > span[aria-hidden] {
+  display: inline-block;
+  white-space: pre;
+  animation: sc-word 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes sc-word {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+  }
+}
+
+/* ---- M6: the last call, back at the lake ---- */
+.end3 {
+  --e: 1;
+  --mx: 0;
+  --my: 0;
+}
+.end3-frame {
+  clip-path: inset(calc((1 - var(--e)) * 12%) calc((1 - var(--e)) * 18%) round 24px);
+}
+.end3-pic {
+  filter: brightness(0.72) saturate(1.15) hue-rotate(-8deg);
+  transform: translate3d(calc(var(--mx) * -6px), calc(var(--my) * -4px), 0) scale(calc(1.04 + (1 - var(--e)) * 0.12));
+  object-position: 50% 45%;
+}
+.end3-shade {
+  background:
+    radial-gradient(55% 45% at 50% 46%, rgba(18, 16, 40, 0.42), rgba(18, 16, 40, 0) 75%),
+    linear-gradient(to bottom, rgba(18, 16, 40, 0.25), rgba(18, 16, 40, 0) 40%, rgba(10, 9, 24, 0.4));
+}
+.end3-dock {
+  z-index: 2;
+  right: -3%;
+  bottom: -8%;
+  width: min(50%, 900px);
+  transform-origin: 82% 100%;
+  transform: translate3d(calc(var(--mx) * -12px), calc((1 - var(--e)) * 40%), 0) scale(calc(1 + (1 - var(--e)) * 0.3));
+}
+.end3-in {
+  position: static;
+}
+.end3-h {
+  position: relative;
+  z-index: 1;
+}
+.end3-in > p,
+.end3-form {
+  position: relative;
+  z-index: 3;
+}
+.end3-lantern {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.end3-lantern img {
+  display: block;
+  width: 100%;
+  filter: blur(3px);
+  animation: ph-float 8.5s ease-in-out infinite;
+}
+.end3-lantern-a {
+  left: 9%;
+  top: 22%;
+  width: clamp(70px, 7vw, 120px);
+  transform: translate3d(calc(var(--mx) * -18px), calc((1 - var(--e)) * 120%), 0);
+}
+.end3-lantern-b {
+  right: 24%;
+  top: 10%;
+  width: clamp(44px, 4vw, 70px);
+  opacity: 0.7;
+  transform: translate3d(calc(var(--mx) * -14px), calc((1 - var(--e)) * 160%), 0);
+}
+.end3-lantern-b img {
+  animation-duration: 10s;
+  animation-delay: -4s;
+}
+@media (max-width: 760px) {
+  .end3-frame {
+    clip-path: inset(calc((1 - var(--e)) * 8%) calc((1 - var(--e)) * 6%) round 18px);
+  }
+  .end3-dock {
+    width: 110%;
+    right: -40%;
+  }
+  .end3-lantern-b {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-line > span[aria-hidden],
+  .end3-lantern img {
+    animation: none;
+  }
+}
+
+/* 21 Dec: Tasnima asked to keep the whale picture for the last call. No dock or lanterns here; the frame still opens
+   as it arrives and the picture drifts a few pixels with the mouse. */
+.end3-pic.end3-pic--whale {
+  filter: none;
+  object-position: 40% 50%;
+}
+.end3:has(.end3-pic--whale) .end3-shade {
+  background: linear-gradient(to bottom, rgba(24, 18, 30, 0.2), rgba(24, 18, 30, 0.5) 50%, rgba(24, 18, 30, 0.3));
+}

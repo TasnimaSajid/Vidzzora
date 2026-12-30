@@ -1,0 +1,362 @@
+/* The light section, "A film about ..." (FilmAbout.tsx). */
+.fa {
+  --bg: #f6f5f1;
+  --text: #141414;
+  --text-2: #5b5852;
+  margin-top: clamp(88px, 11vw, 160px);
+  padding: clamp(88px, 10vw, 150px) 0 clamp(96px, 11vw, 170px);
+  border-radius: 28px;
+  background: var(--bg);
+  color: var(--text);
+}
+.fa-roll {
+  display: block;
+  height: 1.12em;
+  overflow: hidden;
+}
+.fa-roll > span {
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fa-roll i {
+  display: block;
+  height: 1.12em;
+  line-height: 1.12;
+  font-style: normal;
+  white-space: nowrap;
+}
+.fa-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: clamp(48px, 6vw, 92px);
+}
+
+/* ---- The photograph and its panel ---- */
+.fa-stage {
+  position: sticky;
+  top: calc(50vh - 270px);
+  height: 560px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111;
+}
+.fa-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.1;
+  transition:
+    opacity 0.7s ease,
+    scale 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fa-pic.is-on {
+  opacity: 1;
+  scale: 1;
+}
+.fa-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(330px, 84%);
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff;
+  color: #141414;
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% calc(-50% + 26px);
+  transition:
+    opacity 0.3s ease,
+    translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.3s;
+}
+.fa-panel.is-on {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% -50%;
+  transition-delay: 0.3s;
+}
+.fa-panel b {
+  font-weight: 600;
+}
+.fa-act {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  margin-top: 14px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #141414;
+  color: #fff;
+  font-weight: 600;
+}
+.fa-lines {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fa-lines li {
+  padding: 9px 0;
+  line-height: 1.35;
+}
+.fa-lines li + li {
+  border-top: 1px solid rgba(20, 20, 20, 0.08);
+}
+.fa-four {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+}
+.fa-four img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.fa-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 58px;
+  margin-top: 12px;
+}
+.fa-wave i {
+  flex: 1;
+  border-radius: 2px;
+  background: #141414;
+  animation: fa-wave 1.1s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.is-on .fa-wave i {
+  animation-play-state: running;
+}
+@keyframes fa-wave {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+.fa-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #66625b;
+}
+.fa-week i {
+  display: block;
+  height: 46px;
+  margin-top: 4px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #ecebe6;
+}
+.fa-week img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- The four steps ---- */
+.fa-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fa-steps > li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 380px;
+  padding: 26px;
+  border-radius: 16px;
+  background: #ecebe6;
+  transition: background 0.5s ease;
+}
+.fa-steps > li.is-on {
+  background: #e1dfd8;
+}
+.fa-ico {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  background: #141414;
+  color: #fff;
+}
+.fa-steps h3 {
+  margin: 0;
+  font-size: clamp(23px, 2.2vw, 31px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.fa-steps p {
+  max-width: 42ch;
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.fa-mini {
+  display: none;
+}
+/* Phones (26 Dec, after Tasnima's phone screenshots): the picture no longer stays put over the steps. Each step is
+   one card: its picture with the small panel on it, then the icon and the words. */
+@media (max-width: 860px) {
+  .fa {
+    margin-top: 56px;
+    padding: 64px 0 72px;
+  }
+  .fa-body {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 36px;
+  }
+  .fa-stage {
+    display: none;
+  }
+  .fa-steps {
+    gap: 14px;
+  }
+  .fa-steps > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    min-height: 0;
+    padding: 10px 10px 20px;
+  }
+  .fa-mini {
+    position: relative;
+    display: grid;
+    place-items: center;
+    grid-column: 1 / -1;
+    padding: 22px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #111;
+  }
+  .fa-mini > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fa-mini .fa-panel {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: min(300px, 86%);
+    padding: 12px;
+    font-size: 13px;
+  }
+  .fa-mini .fa-act {
+    height: 38px;
+    margin-top: 10px;
+  }
+  .fa-ico {
+    width: 36px;
+    height: 36px;
+    margin-left: 8px;
+    border-radius: 10px;
+  }
+  .fa-ico svg {
+    width: 18px;
+    height: 18px;
+  }
+  .fa-steps > li > div:last-child {
+    padding-right: 8px;
+  }
+  .fa-steps h3 {
+    font-size: 20px;
+  }
+  .fa-steps p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fa-pic,
+  .fa-panel,
+  .fa-roll > span {
+    transition: none;
+  }
+  .fa-wave i {
+    animation: none;
+  }
+}
+
+/* ---- The bar while it rests on this light section ---- */
+.ln,
+.ln .logo {
+  transition: color 0.3s ease;
+}
+.ln.is-light:not(.is-open) {
+  color: #141414;
+}
+.ln.is-light:not(.is-open) .logo {
+  /* 26 Dec: Tasnima wants the double Z green here, not black; these are the light-theme logo greens from tokens.css. */
+  --logo-1: #2fb27c;
+  --logo-2: #12865a;
+  --logo-3: #0b5a3e;
+}
+.ln.is-light:not(.is-open) .ln-links {
+  background: rgba(228, 226, 219, 0.8);
+  box-shadow: none;
+}
+.ln.is-light:not(.is-open) .ln-login,
+.ln.is-light:not(.is-open) .ln-menu {
+  background: rgba(20, 20, 20, 0.1);
+}
+.ln.is-light:not(.is-open) .ln-cta {
+  background: #141414;
+  color: #fff;
+}
+
+/* 27 Dec, phones: calmer step cards. One clean picture, then the words; the small panel and the black icon are for
+   wider screens, where there is room for them. */
+@media (max-width: 860px) {
+  .fa-steps {
+    gap: 28px;
+  }
+  .fa-steps > li {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+  .fa-steps > li.is-on {
+    background: none;
+  }
+  .fa-mini {
+    display: block;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border-radius: 16px;
+  }
+  .fa-mini .fa-panel,
+  .fa-ico {
+    display: none;
+  }
+  .fa-steps > li > div:last-child {
+    padding: 16px 4px 0;
+  }
+}

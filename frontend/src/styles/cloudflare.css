@@ -1,0 +1,48 @@
+/* The three steps for connecting a Cloudflare account, on the Images page. */
+.cf-or {
+  margin: 20px 0 0;
+  color: var(--text-2);
+}
+.cf-steps {
+  display: grid;
+  gap: 28px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cf;
+}
+.cf-steps > li {
+  position: relative;
+  padding-left: 44px;
+  counter-increment: cf;
+}
+.cf-steps > li::before {
+  content: counter(cf);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.cf-steps h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 28px;
+}
+.cf-steps p {
+  max-width: 60ch;
+  margin: 4px 0 12px;
+  color: var(--text-2);
+}
+.cf-steps p strong {
+  color: var(--text);
+}
+.cf-steps .voice-key-form {
+  margin-top: 10px;
+}

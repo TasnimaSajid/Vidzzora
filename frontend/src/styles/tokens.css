@@ -1,0 +1,185 @@
+/* Vidzzora design tokens.
+   The idea: a screening room. The interface is near black and quiet, so the pictures are the only colour.
+   Dark is the default; light is a warm paper room with the same rules. */
+
+/* Type, space, corners, layout and motion are the same in both rooms. They live on the root only,
+   so a part of the page that pins its own theme still follows the screen width. */
+:root {
+  /* Type */
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-title: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --font-logo: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  /* Landing page headlines, set in capitals (21 Dec 2026, after pika.art). */
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+
+  /* Space: a 4 px base. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  --s20: 80px;
+  --s24: 96px;
+  --s32: 128px;
+
+  /* Corners */
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-xl: 24px;
+  /* Controls (buttons, inputs, chips, the menu bar) share one corner. Inside the app, studio.css rounds them into the landing page's pills.
+     The rule everywhere (28 Dec 2026): a button with words is a pill, a button with only an icon is a circle, a field
+     has 14 px corners, and a button set inside a white field has 12 px so it nests in the field's 18 px.
+     Buttons come in three heights: 32 inside a row or card, 40 as the standard, 48 for the page's main action.
+     On a touch screen none is shorter than 44. */
+  --r-ctl: 10px;
+
+  /* Layout */
+  --pad: 40px;
+  --wrap: 1320px;
+  --top-h: 64px;
+  --tabs-h: 0px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 140ms;
+  --slow: 320ms;
+}
+
+/* The dark room. Also used by any part of a page that is always dark, such as the landing page. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces, darkest to lightest. Text never sits on --bg-3 in --text-3. */
+  --bg: #0a0a0b;
+  --bg-1: #121213;
+  --bg-2: #19191b;
+  --bg-3: #232326;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.16);
+
+  /* Text: 17.6:1, 8.6:1 and 5.2:1 on --bg. */
+  --text: #f4f2ee;
+  --text-2: #b0ada7;
+  --text-3: #85827c;
+
+  /* The one action colour is the text colour itself: an ivory button on a dark room. */
+  --action: #f4f2ee;
+  --action-hover: #ffffff;
+  --on-action: #0a0a0b;
+
+  /* Signals. Each is used for one meaning only, and always beside words. */
+  --attn: #ffb547; /* needs review */
+  --ok: #6ee7a8; /* finished, live */
+  --info: #8fb0ff; /* booked, approved */
+  --danger: #ff7a6b; /* failed, destructive */
+  --on-danger: #1b0603;
+
+  /* The double Z itself: bright mint on the dark room. */
+  --logo-1: #a8f5cf;
+  --logo-2: #5fe0a0;
+  --logo-3: #1f9d6b;
+
+  /* The logo's ribbon. Inside the product it means one thing: Vidzzora is making something right now. */
+  --ribbon: linear-gradient(90deg, #a8f5cf 0%, #5fe0a0 50%, #1f9d6b 100%);
+
+  /* Fixed colours for words that sit on pictures, in both themes. */
+  --on-image: #f4f2ee;
+  --on-image-2: rgba(244, 242, 238, 0.74);
+
+  --scrim: rgba(0, 0, 0, 0.62);
+  --shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+  --media-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b0ada7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --bg-1: #ffffff;
+  --bg-2: #ece9e2;
+  --bg-3: #e2ded6;
+  --line: rgba(17, 17, 16, 0.1);
+  --line-2: rgba(17, 17, 16, 0.22);
+  --text: #111110;
+  --text-2: #55524c;
+  --text-3: #68645d;
+  --action: #111110;
+  --action-hover: #000000;
+  --on-action: #f5f3ee;
+  --attn: #9a5200;
+  --ok: #0b7a4b;
+  --info: #2b50c8;
+  /* The double Z on paper: the same green, deep enough to read on cream. */
+  --logo-1: #2fb27c;
+  --logo-2: #12865a;
+  --logo-3: #0b5a3e;
+  --danger: #c0362a;
+  --on-danger: #ffffff;
+  --scrim: rgba(17, 17, 16, 0.4);
+  --shadow-pop: 0 0 0 1px rgba(17, 17, 16, 0.08), 0 24px 60px -24px rgba(17, 17, 16, 0.35);
+  --media-edge: inset 0 0 0 1px rgba(17, 17, 16, 0.08);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2355524c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --pad: 28px;
+  }
+}
+@media (max-width: 719px) {
+  :root {
+    --pad: 16px;
+    --top-h: 56px;
+  }
+}
+
+
+/* Tokens the landing page uses that came with the 18 Dec restyle. The app itself is back on the
+   tokens above; these only keep the landing page drawing as it does now. */
+:root {
+  --t12: 12px;
+  --t14: 14px;
+  --t20: 20px;
+  --t28: 28px;
+  --t40: 40px;
+  --lh12: 16px;
+  --lh14: 20px;
+  --lh20: 28px;
+  --lh28: 36px;
+  --lh40: 48px;
+  --ctl: 40px;
+  --ctl-dense: 36px;
+  --ctl-chip: 32px;
+  --media-bg: #0d0d0f;
+  --media-bg-2: #1d1d21;
+  --on-image-hi: #ffffff;
+  --fixed-ink: #0d0d0f;
+  --brand-lime: #d7ff3a;
+  --brand-mint: #5fe0a0;
+  --brand-cobalt: #4d7cff;
+}
+:root,
+[data-theme='dark'],
+.media-dark,
+[data-theme='light'] :is(.vplayer, .zoom-img) {
+  --strong: #f3f3f4;
+  --strong-hover: #ffffff;
+  --on-strong: #0d0d0f;
+  --data: #3aa3f0;
+  --focus: #8f88ff;
+}
+[data-theme='light'] {
+  --strong: #1c1c1a;
+  --strong-hover: #000000;
+  --on-strong: #f7f7f5;
+  --data: #1f7fd0;
+  --focus: #4f46e5;
+}

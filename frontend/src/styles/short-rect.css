@@ -1,0 +1,88 @@
+/* A short in a wide rectangle that takes the picture's own background colour (components/ShortRect.tsx). */
+.short-rect {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--tint, var(--bg-2));
+  color: var(--tint-ink, var(--text));
+  transition: background-color 0.4s ease;
+}
+.short-rect-pic {
+  position: relative;
+  flex: none;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+}
+html .short-rect .short-rect-pic .poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: none;
+}
+/* The picture runs into the colour round it, so it has no edge of its own. */
+.short-rect .poster::after {
+  content: none;
+}
+
+.short-rect.has-words {
+  justify-content: flex-start;
+  height: auto;
+  max-height: 420px;
+  border-radius: 24px;
+}
+.short-rect.has-words .short-rect-pic {
+  height: auto;
+}
+.short-rect-words {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(14px, 2.4vw, 36px);
+}
+/* Every word on the colour is pure black or white, and the button is the same turned round. */
+html[data-app] .short-rect-words :is(h3, p, span) {
+  max-width: 26rem;
+  margin: 0;
+  color: inherit;
+}
+html[data-app] .short-rect-words h3 {
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+html[data-app] .short-rect-words .btn {
+  margin-top: 6px;
+  background: var(--tint-ink, var(--action));
+  color: var(--tint, var(--on-action));
+}
+html[data-app] .short-rect-words .btn:hover {
+  opacity: 0.86;
+}
+html[data-app] .short-rect-words .btn:focus-visible {
+  outline: 3px solid currentColor;
+  outline-color: var(--tint-ink, var(--text));
+  outline-offset: 3px;
+}
+@media (max-width: 599px) {
+  /* The rectangle is small here, so it keeps to the title and the button. */
+  .short-rect-words p {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .short-rect {
+    transition: none;
+  }
+}

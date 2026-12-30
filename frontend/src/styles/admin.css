@@ -1,0 +1,299 @@
+/* The owner's panel: overview, styles, plans. Loaded last, on top of the studio look. */
+.owner-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--bg-1);
+}
+.owner-card h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.owner-card + .owner-card {
+  margin-top: 0;
+}
+
+/* Overview */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 16px;
+}
+.stat {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--bg-1);
+}
+.stat dt {
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.stat dd {
+  margin: 0;
+}
+.stat .mono {
+  display: block;
+  margin: 6px 0 4px;
+  font-family: var(--font-ui);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.owner-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.signups {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 96px;
+  margin-top: 20px;
+  border-bottom: 1px solid var(--line-2);
+}
+.signups > div {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.signups i {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--line-2);
+}
+.signups i.is-on {
+  background: var(--ok);
+}
+.signups > div:hover i {
+  filter: brightness(1.2);
+}
+.signups-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.services,
+.failures {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.services li,
+.failures li {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.handover {
+  margin-bottom: 16px;
+  border-color: var(--attn);
+}
+.handover p {
+  max-width: 72ch;
+  margin: 8px 0 16px;
+  color: var(--text-2);
+}
+.handover .select {
+  width: auto;
+  max-width: 100%;
+}
+.handover .row {
+  flex-wrap: wrap;
+}
+
+/* Styles */
+.style-cards,
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.style-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.style-card-art .poster {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 0;
+}
+.style-card-art.is-off {
+  opacity: 0.45;
+}
+.style-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 14px;
+}
+.style-card-foot,
+.plan-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.price-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.cover-pick {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cover-pick > img,
+.cover-pick > .poster {
+  flex: none;
+  width: 176px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-m);
+  object-fit: cover;
+}
+.cover-pick > div {
+  min-width: 0;
+}
+.cover-pick input[type='file'] {
+  width: 100%;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.test-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 16px;
+}
+.tests {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.test-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tests video {
+  width: 100%;
+  max-height: 50vh;
+  margin-top: 12px;
+  border-radius: var(--r-m);
+  background: #000;
+}
+
+/* Plans */
+.plans {
+  margin-top: 16px;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+}
+.plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.plan-price {
+  margin: 10px 0 6px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.plan-limits {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.plan-styles {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.plan-styles legend {
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.plan-style-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+/* The owner's message at the top of the creators' app */
+.announce {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 8px 8px 8px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-l);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .owner-cols,
+  .test-start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat,
+  .owner-card:not(.style-card) {
+    padding: 16px;
+  }
+  .cover-pick {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+.announce.is-floating {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  z-index: 45;
+  width: max-content;
+  max-width: min(720px, calc(100vw - 32px));
+  margin: 0;
+  transform: translateX(-50%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}

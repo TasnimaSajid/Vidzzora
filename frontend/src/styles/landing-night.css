@@ -1,0 +1,276 @@
+/* The landing page in the app's night colours (24 Dec 2026): the same page and pictures, on the same near-black as the
+   dark theme in tokens.css instead of cream. Loaded after the other landing files. */
+.site.lp3 {
+  --bg: #0a0a0b;
+  --bg-1: #121213;
+  --bg-2: #19191b;
+  --text: #f4f2ee;
+  --text-2: #b0ada7;
+  --text-3: #85827c;
+  color-scheme: dark;
+}
+
+/* ---- Bar ---- */
+/* The bar is the page's own near-black (not the lighter panel grey), and the mark is white on it and on the picture. */
+/* 25 Dec, after Pika's bar: there is no full-width bar at all. The mark floats on the left, the links sit in one
+   frosted block in the middle, and Log in and Start free are two pills on the right. They stay like that the whole
+   way down; the block only gets a little denser once the train has gone, so the links stay readable over the page.
+   The full panel colour is kept for the open phone menu alone. */
+.ln.is-solid .ln-in {
+  background: none;
+  box-shadow: none;
+}
+.ln.is-open .ln-in {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.ln,
+.ln.is-solid,
+.ln.is-open {
+  color: #fcfaf7;
+}
+.ln-links {
+  gap: 24px;
+  height: 46px;
+  align-items: center;
+  padding: 0 28px;
+  border-radius: 10px;
+  background: rgba(12, 12, 13, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  backdrop-filter: blur(28px) saturate(1.2);
+  transition: background 0.3s ease;
+}
+.ln.is-solid .ln-links {
+  background: rgba(22, 22, 24, 0.72);
+}
+.ln-links a {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  opacity: 0.78;
+  transition: opacity 0.2s ease;
+}
+.ln-links a:hover {
+  opacity: 1;
+  text-decoration: none;
+}
+.ln-act {
+  gap: 8px;
+}
+.ln-login {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  opacity: 1;
+  background: rgba(252, 250, 247, 0.14);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.2s ease;
+}
+.ln-login:hover {
+  background: rgba(252, 250, 247, 0.24);
+  text-decoration: none;
+}
+.ln-cta {
+  padding: 0 20px;
+  transition: scale 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ln-cta:active {
+  scale: 0.97;
+}
+@media (max-width: 860px) {
+  .ln-login {
+    display: none;
+  }
+  .ln-menu {
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgba(252, 250, 247, 0.12);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+.ln .logo {
+  --logo-1: #ffffff;
+  --logo-2: #ffffff;
+  --logo-3: #ffffff;
+}
+.ln.is-solid .ln-cta,
+.ln.is-open .ln-cta {
+  background: #f4f2ee;
+  color: #0a0a0b;
+}
+.ln-panel {
+  background: var(--bg-1);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 20px 50px -20px #000;
+}
+.ln-panel a {
+  border-bottom-color: var(--line);
+}
+
+/* ---- Sections ---- */
+.sn-frame {
+  background: var(--bg);
+}
+.lp3-tabs,
+.lp3-pill--quiet {
+  background: var(--bg-2);
+}
+.lp3-tabs button.is-on,
+.lp3-pill:not(.lp3-pill--quiet) {
+  background: #f4f2ee;
+  color: #0a0a0b;
+}
+.sc-stage {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.hw .hw-stage,
+.hwd-stage {
+  background: var(--bg-1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.hwd-yt {
+  background: var(--bg-2);
+}
+/* 26 Dec: the finished video fills the whole card, edge to edge. Its title rests on the picture's top corner and
+   steps aside while the video plays. */
+.hwd-yt-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+.hwd-yt-card > .vplayer {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.hwd-yt-card > .vplayer:not(:fullscreen) video {
+  object-fit: cover;
+}
+.hwd-yt-card .hwd-yt-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0;
+  padding: 22px 26px 44px;
+  color: rgba(255, 255, 255, 0.86);
+  background: linear-gradient(to bottom, rgba(8, 8, 10, 0.62), rgba(8, 8, 10, 0));
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.hwd-yt-card .hwd-yt-meta .hwd-yt-title {
+  color: #fff;
+}
+.hwd-yt-card > .vplayer.is-playing + .hwd-yt-meta {
+  opacity: 0;
+}
+.faq3-in {
+  border-top-color: var(--line-2);
+}
+.faq3-list details {
+  border-bottom-color: var(--line-2);
+}
+
+/* 26 Dec: the links leave while the page scrolls and return when it rests (LandNav sets .is-away). */
+.ln .ln-links{transition:opacity .28s ease,transform .36s cubic-bezier(.2,.8,.2,1),background .3s ease}
+.ln.is-away .ln-links:not(:focus-within){opacity:0;transform:translateY(-16px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ln .ln-links{transition:opacity .2s ease}.ln.is-away .ln-links:not(:focus-within){transform:none}}
+
+/* 26 Dec: the whole bar leaves while the footer is on screen (LandNav sets .is-gone). */
+.ln .ln-in{transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.ln.is-gone{pointer-events:none}
+.ln.is-gone .ln-in{opacity:0;transform:translateY(-20px)}
+.ln.is-gone:focus-within{pointer-events:auto}
+.ln.is-gone:focus-within .ln-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ln.is-gone .ln-in{transform:none}}
+
+/* 26 Dec, phones (Tasnima: the ZZ and the icons were too big): a lighter bar, and less empty dark space above the last picture. */
+@media (max-width: 860px) {
+  .ln .logo {
+    scale: 0.78;
+    transform-origin: left center;
+  }
+  .ln .ln-cta {
+    height: 34px;
+    padding: 0 15px;
+    font-size: 13px;
+  }
+  .ln .ln-menu {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+  }
+  .ln .ln-menu svg {
+    width: 16px;
+    height: 16px;
+  }
+  .end3 {
+    padding-top: 40px;
+  }
+  .end3-pic.end3-pic--whale {
+    object-position: 50% 30%;
+  }
+}
+
+/* 27 Dec, phones (Tasnima: add motion to the phone pictures). Three slow movements, each on its own picture and
+   never two on screen at once: the whale floats, the carriage rocks like a moving train, and the picture of the
+   step being read pushes in. They use translate and scale, so the transforms set while scrolling are left alone. */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .end3-pic.end3-pic--whale {
+    object-position: 50% 20%;
+    animation: ph-float 9s ease-in-out infinite alternate;
+  }
+  .sn-cab {
+    scale: 1.014;
+    animation: ph-rock 2.6s ease-in-out infinite;
+  }
+  .fa-mini > img {
+    scale: 1.03;
+    transition: scale 7s cubic-bezier(0.2, 0.6, 0.3, 1);
+  }
+  .fa-steps > li.is-on .fa-mini > img {
+    scale: 1.14;
+  }
+}
+@media (max-width: 860px) {
+  .end3-pic.end3-pic--whale {
+    object-position: 50% 20%;
+  }
+}
+@keyframes ph-float {
+  from {
+    translate: 0 -1.4%;
+    scale: 1.05;
+  }
+  to {
+    translate: 0 1.4%;
+    scale: 1.1;
+  }
+}
+@keyframes ph-rock {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0.6px 1.8px;
+  }
+  65% {
+    translate: -0.5px 0.6px;
+  }
+}
+/* 27 Dec: an example can have eight scenes now (the clockmaker), so the thumbnails share the row instead of pushing the Watch button off the card. */
+.sc-bar .sc-thumbs { min-width: 0; }
+.sc-bar .sc-thumbs > li { flex: 0 1 92px; min-width: 0; }
+.sc-bar .sc-thumbs button { width: 100%; }

@@ -1,0 +1,61 @@
+/* The privacy policy and the terms: one readable column. */
+.legal {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+.legal header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--top-h);
+}
+.legal header nav {
+  display: flex;
+  gap: 20px;
+  font-size: var(--t14);
+}
+.legal header nav a {
+  color: var(--text-2);
+}
+.legal header nav a:hover {
+  color: var(--text);
+}
+.legal h1 {
+  margin-top: 48px;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.legal h2 {
+  margin-top: 40px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.legal main p,
+.legal main ul {
+  margin-top: 12px;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+.legal main ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+.legal main li + li {
+  margin-top: 6px;
+}
+.legal .legal-date {
+  color: var(--text-3);
+  font-size: var(--t14);
+}
+/* The account page's way out. */
+.leave .voice-key-actions {
+  margin-top: 16px;
+}
+.leave > p:first-of-type {
+  max-width: 68ch;
+  color: var(--text-2);
+}

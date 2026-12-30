@@ -1,0 +1,724 @@
+/* Landing page, third pass (21 Dec 2026), after a section-by-section review of pika.art.
+   Warm light page (#faf8f4), dark ink, framed media blocks with 20-24 px corners, one display face in capitals for
+   headlines, centred section heads, pill tabs and pill buttons. Scoped to .lp3 so the app is not touched. */
+.lp3 {
+  --bg: #faf8f4;
+  --bg-1: #ffffff;
+  --bg-2: #f1eee7;
+  --text: #1d1c1a;
+  --text-2: #5b5852;
+  --text-3: #85817a;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+/* ---- Bar ---- */
+.ln {
+  position: fixed;
+  inset: 8px 8px auto;
+  z-index: 50;
+  color: #fff;
+  transition: color 0.25s ease;
+}
+.ln-in {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 64px;
+  padding: 0 20px 0 24px;
+  border-radius: 18px;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.ln.is-solid,
+.ln.is-open {
+  color: var(--text);
+}
+.ln.is-solid .ln-in,
+.ln.is-open .ln-in {
+  background: rgba(250, 248, 244, 0.96);
+  box-shadow: 0 1px 0 rgba(29, 28, 26, 0.08), 0 10px 30px -18px rgba(29, 28, 26, 0.3);
+}
+.ln-brand {
+  justify-self: start;
+  display: inline-flex;
+}
+.ln-links {
+  display: flex;
+  gap: 32px;
+}
+.ln-links a,
+.ln-login {
+  color: inherit;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+.ln-links a:hover,
+.ln-login:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.ln-act {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.ln-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #141414;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ln.is-solid .ln-cta,
+.ln.is-open .ln-cta {
+  background: #141414;
+  color: #fff;
+}
+.ln-menu {
+  display: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 6px;
+  cursor: pointer;
+}
+.ln-panel {
+  margin-top: 6px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #faf8f4;
+  box-shadow: 0 20px 50px -20px rgba(29, 28, 26, 0.4);
+  display: grid;
+}
+.ln-panel a {
+  padding: 14px 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(29, 28, 26, 0.08);
+}
+.ln-panel a:last-child {
+  border-bottom: 0;
+}
+@media (max-width: 860px) {
+  .ln-in {
+    grid-template-columns: 1fr auto;
+    height: 56px;
+    padding: 0 10px 0 16px;
+  }
+  .ln-links,
+  .ln-login {
+    display: none;
+  }
+  .ln-act {
+    gap: 8px;
+  }
+  .ln-menu {
+    display: inline-flex;
+  }
+}
+
+/* ---- Shared section parts ---- */
+.lp3-sec {
+  padding: clamp(88px, 11vw, 160px) 0 0;
+}
+.lp3-head {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.lp3-kicker {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.lp3-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: clamp(32px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.lp3-lede {
+  margin: 20px auto 0;
+  max-width: 34em;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.lp3-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 36px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #efece5;
+}
+.lp3-tabs button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: none;
+  color: var(--text-2);
+  font: 600 14px/1 var(--font-ui);
+  cursor: pointer;
+}
+.lp3-tabs button:hover {
+  color: var(--text);
+}
+.lp3-tabs button.is-on {
+  background: #1d1c1a;
+  color: #fff;
+}
+.lp3-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  background: #1d1c1a;
+  color: #fff;
+  font: 600 14px/1 var(--font-ui);
+  cursor: pointer;
+  text-decoration: none;
+}
+.lp3-pill--quiet {
+  background: #efece5;
+  color: var(--text);
+}
+
+/* ---- Examples: one stage, a strip of paintings, the video in the same frame ---- */
+.sc-stage-wrap {
+  margin-top: 40px;
+  padding: 0 8px;
+}
+.sc-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #121214;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - 96px);
+  margin: 0 auto;
+  width: min(100%, calc((100svh - 96px) * 16 / 9));
+  color: #fff;
+}
+.sc-pics {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sc-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease, transform 6s linear;
+}
+.sc-pic.is-on {
+  opacity: 1;
+  transform: scale(1.1);
+}
+/* The code example's pictures are code cards with small type near the edges, so they are shown whole, without the slow zoom. */
+.sc-stage[data-kind='code'] .sc-pic,
+.sc-stage[data-kind='code'] .sc-pic.is-on {
+  transform: none;
+}
+.sc-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 12, 0.82) 0%, rgba(10, 10, 12, 0.35) 34%, rgba(10, 10, 12, 0) 58%);
+  pointer-events: none;
+}
+.sc-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 132px;
+  padding: 0 clamp(20px, 6vw, 96px);
+  text-align: center;
+}
+.sc-topic {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+.sc-line {
+  margin: 0 auto;
+  max-width: 34em;
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-weight: 500;
+  line-height: 1.35;
+  animation: sc-in 0.7s ease both;
+}
+@keyframes sc-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.sc-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 20px;
+}
+.sc-ctl {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.sc-thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+}
+.sc-thumbs button {
+  position: relative;
+  display: block;
+  width: 92px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.sc-thumbs button:hover {
+  opacity: 0.9;
+}
+.sc-thumbs button.is-on {
+  opacity: 1;
+  border-color: #fff;
+}
+.sc-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sc-thumbs span {
+  position: absolute;
+  left: 6px;
+  bottom: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+.sc-watch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  background: #fff;
+  color: #141414;
+  font: 600 14px/1 var(--font-ui);
+  cursor: pointer;
+}
+.sc-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+}
+.sc-after {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.sc-after p {
+  margin: 0;
+}
+@media (max-width: 860px) {
+  /* 28 Dec, phones (Tasnima: the words sat on top of the picture and the strip ran off the frame): the picture keeps
+     its own 16:9 box, and the sentence, the line and the controls sit under it on the dark card. */
+  .lp3-tabs {
+    border-radius: 26px;
+  }
+  .sc-stage {
+    aspect-ratio: auto;
+    width: 100%;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .sc-pics {
+    position: relative;
+    inset: auto;
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+  .sc-shade {
+    display: none;
+  }
+  .sc-cap {
+    position: static;
+    padding: 18px 18px 0;
+  }
+  .sc-topic {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .sc-line {
+    font-size: 16px;
+    min-height: 5.4em;
+  }
+  .sc-bar {
+    position: static;
+    flex-wrap: wrap;
+    gap: 12px 10px;
+    padding: 16px 14px 18px;
+  }
+  .sc-thumbs {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+    gap: 6px;
+  }
+  .sc-thumbs button {
+    width: calc((100vw - 80px) / 6);
+    min-height: 26px;
+    border-radius: 6px;
+  }
+  .sc-thumbs span {
+    display: none;
+  }
+  .sc-stage:has(.sc-video) {
+    display: block;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ---- How it works, on the light page ---- */
+.hw .hw-body {
+  margin-top: 64px;
+}
+.hw .hw-step {
+  opacity: 0.4;
+}
+.hw .hw-step.is-on {
+  opacity: 1;
+}
+.hw .hw-verb {
+  color: var(--text-2);
+  font-weight: 500;
+}
+.hw .hw-step h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: clamp(24px, 2.3vw, 34px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.hw .hw-stage {
+  border-radius: 24px;
+  border: 0;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(29, 28, 26, 0.06), 0 30px 60px -36px rgba(29, 28, 26, 0.35);
+}
+.hw .hw-paint,
+.hw .hw-finish,
+.hw .hw-move {
+  background: #121214;
+}
+.hw .hw-sentence {
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+/* ---- Formats: the sliding cards on the light page ---- */
+.fm .cp-cardrow {
+  margin-top: 56px;
+  padding-bottom: 40px;
+}
+
+/* ---- Questions ---- */
+.faq3-in {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 48px;
+  border-top: 1px solid rgba(29, 28, 26, 0.12);
+  padding-top: 48px;
+}
+.faq3 .lp3-h2 {
+  text-align: left;
+}
+.faq3-list details {
+  border-bottom: 1px solid rgba(29, 28, 26, 0.12);
+}
+.faq3-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.faq3-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq3-list summary svg {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+.faq3-list details[open] summary svg {
+  transform: rotate(45deg);
+}
+.faq3-list p {
+  margin: 0 0 22px;
+  max-width: 40em;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+@media (max-width: 860px) {
+  .faq3-in {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* ---- Last call ---- */
+.end3 {
+  padding: clamp(88px, 11vw, 160px) 8px 8px;
+}
+.end3-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 24px;
+  min-height: min(84svh, 760px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+}
+.end3-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 50%;
+  z-index: -2;
+}
+.end3-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(24, 18, 30, 0.38);
+}
+.end3-in {
+  padding: 64px 24px;
+  width: min(720px, 100%);
+}
+.end3-h {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: clamp(36px, 5vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 30px rgba(10, 8, 20, 0.3);
+}
+.end3-in > p {
+  margin: 18px 0 0;
+  font-size: clamp(16px, 1.3vw, 19px);
+  color: rgba(255, 255, 255, 0.9);
+}
+.end3-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 8px 8px 8px 22px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 60px -24px rgba(10, 8, 20, 0.55);
+}
+.end3-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #141414;
+  font: 400 17px/1.4 var(--font-ui);
+}
+.end3-form input::placeholder {
+  color: #77736c;
+}
+.end3-form button {
+  flex: none;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #141414;
+  color: #fff;
+  font: 600 15px/1 var(--font-ui);
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .end3-form {
+    flex-direction: column;
+    padding: 8px;
+  }
+  .end3-form input {
+    padding: 12px;
+  }
+}
+
+/* ---- Footer ---- */
+.lp3-foot {
+  padding: 40px 0 48px;
+}
+.lp3-foot-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.lp3-foot-in nav {
+  display: flex;
+  gap: 24px;
+}
+.lp3-foot-in a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+.lp3-foot-in a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-pic,
+  .sc-line {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Format card titles in the display face, to match the page. */
+.fm .morph-t {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.end3-shade {
+  background: linear-gradient(to bottom, rgba(24, 18, 30, 0.2), rgba(24, 18, 30, 0.5) 50%, rgba(24, 18, 30, 0.3));
+}
+
+/* 28 Dec: the phone stage was a fixed 4:5 box here, which cut the strip off. It now grows with its words (see the
+   showcase block above). */
+
+.end3-pic {
+  filter: blur(6px) saturate(1.1);
+  transform: scale(1.06);
+  object-position: 50% 45%;
+}
+.end3-dock {
+  position: absolute;
+  z-index: -2;
+  right: -4%;
+  bottom: -8%;
+  width: min(52%, 900px);
+  pointer-events: none;
+}
+.end3-shade {
+  background: radial-gradient(60% 55% at 50% 50%, rgba(26, 22, 52, 0.45), rgba(26, 22, 52, 0.15) 75%);
+}
+@media (max-width: 760px) {
+  .end3-dock {
+    width: 110%;
+    right: -40%;
+    opacity: 0.9;
+  }
+}
+
+/* ---- 21 Dec: type set the way pika.art sets it. One display style for every headline: capitals, medium weight,
+   opened-up letter spacing, tight lines; small plain sentence-case labels above; centred heads. ---- */
+.lp3-h2,
+.end3-h,
+.ph-h1,
+.hw .hw-step h3,
+.fm .morph-t {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.lp3-h2 {
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.04;
+}
+.ph-h1 {
+  font-size: clamp(34px, 4.6vw, 68px);
+  line-height: 1.02;
+}
+.end3-h {
+  font-size: clamp(32px, 4.2vw, 64px);
+  line-height: 1.02;
+}
+.lp3-kicker {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

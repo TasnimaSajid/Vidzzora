@@ -1,0 +1,8 @@
+The fonts in this folder are free software, used unchanged under the SIL Open Font License 1.1
+(https://openfontlicense.org):
+
+  Inter and Inter Tight   Copyright The Inter Project Authors (https://github.com/rsms/inter)
+  Newsreader              Copyright The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
+  Geist Mono              Copyright Vercel, in collaboration with basement.studio (https://github.com/vercel/geist-font)
+
+They are the Latin subsets published by Fontsource (https://fontsource.org).

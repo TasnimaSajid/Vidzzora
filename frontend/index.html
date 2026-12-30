@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Vidzzora turns one sentence into a narrated, captioned video and posts it to YouTube." />
+    <meta name="theme-color" content="#0a0a0b" />
+    <!-- Fonts are served from /fonts (see src/styles/fonts.css). The two the first screen needs are fetched early. -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Set the saved theme before the first paint, so the page never flashes the other one.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('vidzzora.theme') === 'light' ? 'light' : 'dark';
+        // The splash opens on black, so the screen is the same black from the first moment too.
+        if (sessionStorage.getItem('vidzzora.splash') !== 'done') document.documentElement.dataset.splash = 'on';
+      } catch (e) {}
+    </script>
+    <style>
+      html[data-splash='on'] { background: #0a0a0b; }
+    </style>
+    <title>Vidzzora</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

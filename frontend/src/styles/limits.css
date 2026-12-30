@@ -1,0 +1,476 @@
+/* Friendly stop cards: limits reached and busy services (components/LimitCard.tsx).
+   One accent per kind; the art moves gently and stands still for reduced motion. */
+.lim {
+  --lim-accent: var(--attn);
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--s5);
+  align-items: center;
+  padding: var(--s5) var(--s6);
+  border: 1px solid color-mix(in srgb, var(--lim-accent) 35%, var(--line));
+  border-radius: var(--r-l);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--lim-accent) 14%, transparent), transparent 60%),
+    var(--bg-1);
+  color: var(--text);
+  overflow: hidden;
+  animation: lim-in var(--slow) var(--ease) both;
+}
+.lim--script_limit,
+.lim--script_busy,
+.lim--image_busy {
+  --lim-accent: var(--ok);
+}
+.lim--offline,
+.lim--server {
+  --lim-accent: var(--danger);
+}
+.lim--image_limit,
+.lim--image_shared_limit {
+  --lim-accent: var(--ok);
+}
+.lim-glow {
+  position: absolute;
+  inset: -40% auto auto -20%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: var(--lim-accent);
+  opacity: 0.08;
+  filter: blur(40px);
+  pointer-events: none;
+  animation: lim-breathe 6s ease-in-out infinite;
+}
+.lim-title {
+  margin: 0 0 4px;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.lim-text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.lim-body {
+  position: relative;
+  min-width: 0;
+}
+.lim-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lim-close:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}
+
+/* The countdown */
+.lim-timer {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+.lim-ring {
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+  flex: none;
+}
+.lim-ring-bg,
+.lim-ring-fg {
+  fill: none;
+  stroke-width: 4;
+}
+.lim-ring-bg {
+  stroke: var(--line-2);
+}
+.lim-ring-fg {
+  stroke: var(--lim-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+.lim-time {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.lim-sub {
+  color: var(--text-3);
+  font-size: 0.75rem;
+}
+
+.lim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin-top: var(--s4);
+}
+.lim-ready {
+  animation: lim-pop 0.5s var(--ease) both, lim-pulse 2.4s ease-in-out 0.5s infinite;
+}
+.lim-more {
+  font-size: 0.8125rem;
+}
+.lim-auto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--s3);
+  color: var(--text-3);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.lim-tips {
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  animation: lim-in var(--slow) var(--ease) both;
+}
+.lim-tips li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.lim-tips li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lim-accent);
+}
+
+/* Floating over the page, from a toast */
+.lim--sheet {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + var(--tabs-h));
+  z-index: 210;
+  width: min(480px, calc(100vw - 32px));
+  box-shadow: var(--shadow-pop);
+  animation: lim-rise 0.45s var(--ease) both;
+}
+
+/* One line under a picture */
+.lim-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.lim-chip strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.lim-chip-dot {
+  flex: none;
+  margin-top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--attn);
+  animation: lim-blink 1.8s ease-in-out infinite;
+}
+
+/* ---- The art ---- */
+.lim-art {
+  position: relative;
+  width: 120px;
+  height: 96px;
+  overflow: visible;
+}
+.lim-paper {
+  fill: var(--bg-2);
+  stroke: var(--line-2);
+}
+.lim-ink {
+  stroke: var(--text-3);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: lim-write 3.6s ease-in-out infinite;
+}
+.lim-ink-2 {
+  animation-delay: 0.6s;
+}
+.lim-ink-3 {
+  animation-delay: 1.2s;
+}
+.lim--script_limit .lim-ink {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+.lim-pen {
+  transform-origin: 0 0;
+  animation: lim-scribble 1.2s ease-in-out infinite;
+}
+.lim-pen-body {
+  fill: var(--lim-accent);
+}
+.lim-pen-band {
+  fill: var(--text-3);
+}
+.lim-pen-cap {
+  fill: color-mix(in srgb, var(--lim-accent) 55%, var(--bg-3));
+}
+.lim-pen-wood {
+  fill: #e8d2b0;
+}
+.lim-pen-lead {
+  fill: var(--bg);
+}
+.lim--script_limit .lim-pen {
+  animation: lim-nap 3s ease-in-out infinite;
+}
+.lim-zzz text {
+  fill: var(--lim-accent);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 11px;
+  opacity: 0;
+  animation: lim-float 3s ease-in-out infinite;
+}
+.lim-zzz text:nth-child(2) {
+  animation-delay: 0.5s;
+  font-size: 13px;
+}
+.lim-zzz text:nth-child(3) {
+  animation-delay: 1s;
+  font-size: 15px;
+}
+.lim-dots circle {
+  fill: var(--lim-accent);
+  animation: lim-bounce 1.2s ease-in-out infinite;
+}
+.lim-dots circle:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.lim-dots circle:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.lim-frames rect {
+  fill: var(--bg-2);
+  stroke: var(--line-2);
+  animation: lim-develop 4s ease-in-out infinite;
+}
+.lim-frames rect:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.lim-frames rect:nth-child(3) {
+  animation-delay: 0.8s;
+}
+.lim-sun circle {
+  fill: var(--lim-accent);
+  opacity: 0.7;
+}
+.lim-batt {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 2;
+}
+.lim-batt-cap {
+  fill: var(--text-3);
+}
+.lim-batt-fill {
+  fill: var(--lim-accent);
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: lim-charge 3.2s ease-in-out infinite;
+}
+.lim-bolt {
+  fill: var(--bg);
+}
+.lim--image_busy .lim-batt-fill {
+  animation: lim-blink 1.4s ease-in-out infinite;
+}
+
+.lim-cable {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.lim-plug-l rect,
+.lim-plug-r rect {
+  fill: var(--bg-3);
+  stroke: var(--text-3);
+  stroke-width: 2;
+}
+.lim-plug-l line {
+  stroke: var(--text-3);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.lim-plug-l {
+  animation: lim-reach 2.4s ease-in-out infinite;
+}
+.lim-spark line {
+  stroke: var(--lim-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  animation: lim-blink 2.4s ease-in-out infinite;
+}
+
+@keyframes lim-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes lim-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+@keyframes lim-breathe {
+  50% {
+    opacity: 0.16;
+    transform: scale(1.08);
+  }
+}
+@keyframes lim-write {
+  0% {
+    stroke-dashoffset: 50;
+  }
+  45%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 50;
+  }
+}
+@keyframes lim-scribble {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-1px);
+  }
+}
+/* Resting: leaned further over, rising and falling a little, like breathing. */
+@keyframes lim-nap {
+  0%,
+  100% {
+    transform: rotate(40deg);
+  }
+  50% {
+    transform: rotate(36deg) translateY(-1.5px);
+  }
+}
+@keyframes lim-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -8px);
+  }
+}
+@keyframes lim-bounce {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes lim-develop {
+  0%,
+  100% {
+    fill: var(--bg-2);
+  }
+  50% {
+    fill: color-mix(in srgb, var(--lim-accent) 22%, var(--bg-2));
+  }
+}
+@keyframes lim-charge {
+  0% {
+    transform: scaleX(0.08);
+  }
+  80%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes lim-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes lim-reach {
+  50% {
+    transform: translateX(6px);
+  }
+}
+@keyframes lim-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+}
+@keyframes lim-pulse {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--lim-accent) 25%, transparent);
+  }
+}
+
+@media (max-width: 560px) {
+  .lim {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    padding: var(--s4);
+  }
+  .lim-art {
+    width: 96px;
+    height: 77px;
+  }
+  .lim--sheet {
+    right: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lim *,
+  .lim,
+  .lim-chip-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+  .lim-ink {
+    stroke-dashoffset: 0;
+  }
+}

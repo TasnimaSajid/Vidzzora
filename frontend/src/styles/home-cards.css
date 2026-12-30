@@ -1,0 +1,26 @@
+/* ---- Home: a short that needs review ----
+   The wide rectangle itself is ShortRect. This is only its place among the other cards. */
+html[data-app] .needs {
+  gap: 24px 16px;
+}
+html[data-app] .need-short {
+  position: relative;
+}
+html[data-app] .need-short:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+/* The button is the card's one link, and pressing anywhere on the card is pressing it. */
+.need-short .btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.render-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* As tall as the card beside it. */
+html[data-app] .need-short .short-rect {
+  height: 100%;
+}

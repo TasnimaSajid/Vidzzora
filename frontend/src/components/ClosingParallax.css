@@ -1,0 +1,284 @@
+/* Closing parallax. Every layer is the same size and crop, so the cut pieces line up; each only moves. */
+.cp {
+  position: relative;
+  isolation: isolate;
+  min-height: max(640px, 100svh);
+  margin-top: 96px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-align: center;
+  background: var(--media-bg);
+}
+.cp-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.cp-scene--front {
+  z-index: 2;
+}
+.cp-layer {
+  position: absolute;
+  inset: -8% -4%;
+  width: 108%;
+  max-width: none;
+  height: 116%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  transform-origin: 50% 70%;
+  will-change: transform;
+}
+div.cp-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+/* A slow drift of extra fog over the water, under the words. */
+.cp-mist i {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: 52%;
+  height: 26%;
+  background:
+    radial-gradient(40% 60% at 30% 50%, color-mix(in srgb, var(--on-image) 18%, transparent), transparent 70%),
+    radial-gradient(35% 55% at 75% 45%, color-mix(in srgb, var(--on-image) 14%, transparent), transparent 70%);
+  filter: blur(8px);
+  animation: cp-drift 26s ease-in-out infinite alternate;
+}
+@keyframes cp-drift {
+  to {
+    transform: translateX(9%);
+  }
+}
+/* Fade into the page at the top and the footer at the bottom, and a soft shade behind the words. */
+.cp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 34% at 50% 46%, color-mix(in srgb, var(--media-bg) 50%, transparent), transparent 75%),
+    linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--media-bg) 0%, transparent) 22%, color-mix(in srgb, var(--media-bg) 0%, transparent) 70%, var(--bg) 100%);
+}
+.cp::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 18%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--bg));
+}
+.cp-copy {
+  position: relative;
+  z-index: 1;
+  padding-block: 96px;
+  will-change: transform;
+}
+.cp-copy h2 {
+  max-width: 14em;
+  margin-inline: auto;
+  color: var(--on-image);
+  text-shadow: 0 2px 30px color-mix(in srgb, var(--media-bg) 40%, transparent);
+}
+.cp-copy .composer-box {
+  max-width: 640px;
+  margin: 32px auto 0;
+}
+.cp-copy p {
+  margin-top: 16px;
+  color: var(--on-image-2);
+  font-size: var(--t14);
+}
+.cp-flat {
+  display: none;
+}
+@media (max-width: 760px) {
+  .cp {
+    min-height: 620px;
+  }
+  .cp-layer,
+  div.cp-layer img {
+    object-position: 30% 62%;
+  }
+}
+/* Reduced motion: the flat picture, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .cp-scene {
+    display: none;
+  }
+  .cp-flat {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+  .cp-mist i {
+    animation: none;
+  }
+}
+
+/* ---- The format cards inside the scene ---- */
+/* With cards the scene grows to hold them: the words on top, the cards under them, the trees in front. */
+.cp--cards {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  padding-bottom: 96px;
+  /* clip, not hidden: hidden would make the section its own scroller and the pinned picture would never stick */
+  overflow: clip;
+}
+.cp--cards .cp-copy {
+  padding-block: 128px 0;
+}
+.cp-cards {
+  position: relative;
+  z-index: 1;
+  margin-top: 96px;
+  text-align: left;
+}
+.cp-cards-label {
+  margin: 0 0 24px;
+  color: var(--on-image);
+  font-size: var(--t20);
+  line-height: var(--lh20);
+  font-weight: 600;
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--media-bg) 60%, transparent);
+}
+.cp-cardrow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A card's place has a definite height: the morph is measured from it. The middle column sits lower, so the rows
+   read as staggered depths even before anything moves. */
+.cp-cardrow > li {
+  height: clamp(460px, 36vw, 520px);
+  will-change: transform;
+}
+.cp-cardrow > li:nth-child(3n + 2) {
+  margin-top: 48px;
+}
+.cp-cardrow > li:nth-child(n + 4) {
+  margin-top: 0;
+}
+.cp-cardrow > li:nth-child(5) {
+  margin-top: 48px;
+}
+@media (max-width: 1023px) {
+  .cp-cardrow {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(var(--pad) * -1);
+    padding: 4px var(--pad) 16px;
+    scroll-padding-inline: var(--pad);
+  }
+  .cp-cardrow::-webkit-scrollbar {
+    display: none;
+  }
+  .cp-cardrow > li,
+  .cp-cardrow > li:nth-child(n) {
+    flex: none;
+    width: min(84vw, 380px);
+    height: 480px;
+    margin-top: 0;
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 760px) {
+  .cp--cards {
+    padding-bottom: 96px;
+  }
+  .cp--cards .cp-copy {
+    padding-block: 96px 0;
+  }
+  .cp-cards {
+    margin-top: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp--cards .cp-flat {
+    object-position: 50% 70%;
+  }
+}
+
+/* The picture is pinned while the section passes: the layers stay on screen and drift, the words and cards scroll over
+   them, and the near trees stay in front. Without cards the pin is simply the whole section. */
+.cp-pin {
+  position: sticky;
+  top: 0;
+  height: min(100%, 100vh);
+  height: min(100%, 100svh);
+  overflow: hidden;
+}
+
+/* With cards the section is tall, so its shade and fades are kept to the edges. */
+.cp--cards::before {
+  background:
+    radial-gradient(48% 26% at 50% 14%, color-mix(in srgb, var(--media-bg) 50%, transparent), transparent 75%),
+    linear-gradient(180deg, var(--bg) 0%, transparent 8%, transparent 90%, var(--bg) 100%);
+}
+.cp--cards::after {
+  height: 8%;
+}
+/* The cards float in front of the whole picture, trees included, so nothing ever covers what they say. */
+.cp--cards .cp-cards {
+  z-index: 3;
+}
+
+/* Cards first: the formats are chosen before the last ask, and "Make your first video" closes the scene. */
+.cp--cards-first .cp-cards {
+  order: 0;
+  margin-top: 128px;
+}
+.cp--cards-first .cp-copy {
+  order: 1;
+  z-index: 3;
+  padding-block: 160px 32px;
+}
+.cp-cards-head {
+  margin-bottom: 32px;
+}
+.cp-cards-head .sec-label {
+  color: var(--on-image-2);
+}
+.cp-cards-head .sec-label::before {
+  background: var(--on-image-2);
+}
+.cp-cards-head .t-h2 {
+  color: var(--on-image);
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--media-bg) 60%, transparent);
+}
+@media (max-width: 760px) {
+  .cp--cards-first .cp-cards {
+    margin-top: 96px;
+  }
+  .cp--cards-first .cp-copy {
+    padding-block: 96px 16px;
+  }
+}
+
+/* The closing line is the page's second-loudest, never louder than the hero's. */
+.cp-copy h2.t-display {
+  font-size: clamp(40px, 4.4vw, 60px);
+}
+.cp--cards-first {
+  margin-top: 0;
+}
