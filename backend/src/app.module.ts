@@ -13,6 +13,8 @@ import { AuthModule } from './auth/auth.module';
 import { AdminModule } from './admin/admin.module';
 import { PlansModule } from './plans/plans.module';
 import { SettingsModule } from './settings/settings.module';
+import { PresetsModule } from './presets/presets.module';
+import { ProjectsModule } from './projects/projects.module';
 import { MonitoringModule } from './monitoring/monitoring.module';
 
 @Module({
@@ -30,6 +32,8 @@ import { MonitoringModule } from './monitoring/monitoring.module';
     AuthModule,
     AdminModule,
     PlansModule,
+    PresetsModule,
+    ProjectsModule,
     MonitoringModule,
   ],
   providers: [

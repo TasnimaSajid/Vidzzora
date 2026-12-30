@@ -49,8 +49,8 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
-      - name: Create the tables
-        run: npm run migration:run
+      - name: Migrate and seed the database
+        run: npm run migration:run && npm run seed
       - name: Start the API
         run: |
           nohup node dist/main.js > api.log 2>&1 &

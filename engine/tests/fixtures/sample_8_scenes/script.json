@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "brand": "money-stories",
+  "topic": "Why small savings grow faster than you expect",
+  "language": "en",
+  "target_minutes": 1,
+  "structure": "mystery-then-explanation",
+  "hook_type": "viewer-life",
+  "central_question": {
+    "text": "Why does one friend end up with far more?",
+    "asked_in_scene": 1,
+    "answered_in_scene": 8
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "section": "hook",
+      "narration": "Two friends start saving on the same day. One of them ends up with far more, and the reason is not luck.",
+      "image_prompt": "two friends sitting on a park bench, each holding a small glass jar of blank, unmarked coins",
+      "motion": "zoom_in",
+      "claims": []
+    },
+    {
+      "index": 2,
+      "section": "hook",
+      "narration": "Both put away the same small amount every month. Neither of them earns a large salary.",
+      "image_prompt": "a hand dropping a single blank, unmarked coin into a glass jar on a kitchen table",
+      "motion": "pan_right",
+      "claims": []
+    },
+    {
+      "index": 3,
+      "section": "setup",
+      "narration": "The first friend keeps the money in a drawer at home, where it sits and waits.",
+      "image_prompt": "an open wooden drawer with a neat pile of blank, unmarked coins inside, dim room",
+      "motion": "zoom_out",
+      "claims": []
+    },
+    {
+      "index": 4,
+      "section": "turn",
+      "narration": "The second friend puts the money somewhere it can earn a little extra each year.",
+      "image_prompt": "a small green plant sprouting from a pile of blank, unmarked coins in a clay pot on a windowsill",
+      "motion": "pan_left",
+      "claims": []
+    },
+    {
+      "index": 5,
+      "section": "explanation",
+      "narration": "That little extra is added to the pile. Next year, the pile is bigger, so the extra is bigger too.",
+      "image_prompt": "a row of blank, unmarked coin stacks on a table, each stack slightly taller than the one before",
+      "motion": "zoom_in",
+      "claims": []
+    },
+    {
+      "index": 6,
+      "section": "explanation",
+      "narration": "At first the difference is tiny. For years, the two friends look almost exactly the same.",
+      "image_prompt": "two nearly identical small trees growing side by side in a garden",
+      "motion": "pan_right",
+      "claims": []
+    },
+    {
+      "index": 7,
+      "section": "uncertainty",
+      "narration": "Nobody can promise a steady return, and some years go badly. The pattern only shows over long stretches of time.",
+      "image_prompt": "a winding mountain path disappearing into low clouds",
+      "motion": "zoom_out",
+      "claims": []
+    },
+    {
+      "index": 8,
+      "section": "payoff",
+      "narration": "So the friend with more simply started the growth earlier. Time did most of the work.",
+      "image_prompt": "an hourglass on a desk with blank, unmarked coins instead of sand falling through it",
+      "motion": "zoom_in",
+      "claims": []
+    }
+  ],
+  "sources": [],
+  "youtube": {
+    "title_options": ["Why Small Savings Grow Faster Than You Expect"],
+    "description": "A one-minute sample used to test the vidforge pipeline.",
+    "tags": ["saving", "compound growth"],
+    "thumbnail_concept": "a small plant growing out of a stack of blank, unmarked coins",
+    "thumbnail_text": "Small Savings, Big Gap"
+  },
+  "approval": {"approved": false, "approved_at": null}
+}

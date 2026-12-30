@@ -8,8 +8,8 @@ The code is being added to this repository in parts.
 | --- | --- |
 | 1. Database: tables, relationships, migrations | added |
 | 2. Login, roles, users and activity log | added |
-| 3. Projects, scenes and script writing | next |
-| 4. Video engine (Python) | planned |
+| 3. Projects, scenes and script writing | added |
+| 4. Video engine (Python) | next |
 | 5. YouTube channels and uploads | planned |
 | 6. Rendering, pictures, voices, schedules, API tests | planned |
 | 7. React frontend | planned |
@@ -25,9 +25,18 @@ cd backend
 cp .env.example .env      # set DB_PASSWORD (vidzzora with Docker), JWT_SECRET and TOKEN_ENCRYPTION_KEY
 npm install
 npm run migration:run     # creates every table
+npm run seed              # sample accounts and projects
 npm run build
 npm start                 # API on http://localhost:3000/api
 ```
+
+## Starter accounts (seed data)
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@vidzzora.local | Admin@12345 |
+| Creator | sara@vidzzora.local | Creator@12345 |
+| Creator | omar@vidzzora.local | Creator@12345 |
 
 ## Checks
 
