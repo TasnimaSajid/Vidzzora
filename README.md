@@ -6,45 +6,27 @@ The code is being added to this repository in parts.
 
 | Part | Status |
 | --- | --- |
-| Database: tables, relationships, migrations | added |
-| Login, roles, users and activity log | next |
-| Projects, scenes and script writing | planned |
-| Video engine (Python) | planned |
-| Rendering, pictures and voices | planned |
-| Channels, uploads and schedules, API tests | planned |
-| React frontend | planned |
-| Browser tests, deployment and guides | planned |
+| 1. Database: tables, relationships, migrations | added |
+| 2. Login, roles, users and activity log | added |
+| 3. Projects, scenes and script writing | next |
+| 4. Video engine (Python) | planned |
+| 5. YouTube channels and uploads | planned |
+| 6. Rendering, pictures, voices, schedules, API tests | planned |
+| 7. React frontend | planned |
+| 8. Deployment | planned |
 
-## Technology
-
-- Backend: Node.js with NestJS and TypeScript
-- Database: PostgreSQL 16 with TypeORM
-- Checks: ESLint, Jest and GitHub Actions
-
-## Folders
-
-```
-backend/src/config/       settings read from environment variables
-backend/src/common/       guards, decorators, error format and helpers shared by every module
-backend/src/database/     connection and migrations
-backend/src/*/*.entity.ts one file per table, next to the module that uses it
-.github/workflows/        lint, build, tests and migrations on every push
-```
-
-## Database
-
-`users` 1-n `video_projects` 1-n `scenes`; `video_projects` 1-n `render_jobs` and `publications`; `users` 1-n `channels` 1-n `publications`; `schedules` link a user, a channel and a `style_presets` row; `audit_logs` n-1 `users`; `plans` 1-n `users`; `style_covers` 1-1 `style_presets`; `app_settings` is one row; `page_views` counts page openings per day.
-
-## Create the database
+## Set up the backend
 
 You need [Node.js 22](https://nodejs.org) and either Docker Desktop or your own PostgreSQL 16.
 
 ```bash
 docker compose up -d
 cd backend
-cp .env.example .env      # with Docker, set DB_PASSWORD=vidzzora
+cp .env.example .env      # set DB_PASSWORD (vidzzora with Docker), JWT_SECRET and TOKEN_ENCRYPTION_KEY
 npm install
 npm run migration:run     # creates every table
+npm run build
+npm start                 # API on http://localhost:3000/api
 ```
 
 ## Checks
@@ -55,3 +37,9 @@ npm run lint
 npm run build
 npm test
 ```
+
+## Database
+
+The tables, created by the migrations in `backend/src/database/migrations/`:
+
+`users` 1-n `video_projects` 1-n `scenes`; `video_projects` 1-n `render_jobs` and `publications`; `users` 1-n `channels` 1-n `publications`; `schedules` link a user, a channel and a `style_presets` row, and own the projects they create; `audit_logs` n-1 `users`; `plans` 1-n `users`; `style_covers` 1-1 `style_presets`; `app_settings` is one row; `page_views` counts page openings per day.
