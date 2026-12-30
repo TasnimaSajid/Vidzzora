@@ -11,8 +11,8 @@ The code is being added to this repository in parts.
 | 3. Projects, scenes and script writing | added |
 | 4. Video engine (Python) | added |
 | 5. YouTube channels and uploads | added |
-| 6. Rendering, pictures, voices, schedules, API tests | next |
-| 7. React frontend | planned |
+| 6. Rendering, pictures, voices, schedules, API tests | added |
+| 7. React frontend | next |
 | 8. Deployment | planned |
 
 ## Set up the backend
@@ -49,6 +49,8 @@ cd backend
 npm run lint
 npm run build
 npm test
+npm run test:e2e          # security tests, needs a seeded test database
+npm run test:api          # Postman collection, needs the seeded API running
 cd ../engine && python -m pytest -q
 ```
 

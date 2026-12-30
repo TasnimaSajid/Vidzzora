@@ -10,13 +10,18 @@ import { RolesGuard } from './common/guards/roles.guard';
 import { AuditModule } from './audit/audit.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { AccountModule } from './account/account.module';
 import { AdminModule } from './admin/admin.module';
 import { PlansModule } from './plans/plans.module';
 import { SettingsModule } from './settings/settings.module';
 import { PresetsModule } from './presets/presets.module';
 import { ProjectsModule } from './projects/projects.module';
+import { RenderModule } from './render/render.module';
 import { ChannelsModule } from './channels/channels.module';
 import { PublishingModule } from './publishing/publishing.module';
+import { SchedulesModule } from './schedules/schedules.module';
+import { AutopilotModule } from './autopilot/autopilot.module';
+import { DashboardModule } from './dashboard/dashboard.module';
 import { MonitoringModule } from './monitoring/monitoring.module';
 
 @Module({
@@ -32,12 +37,17 @@ import { MonitoringModule } from './monitoring/monitoring.module';
     SettingsModule,
     UsersModule,
     AuthModule,
+    AccountModule,
     AdminModule,
     PlansModule,
     PresetsModule,
     ProjectsModule,
+    RenderModule,
     ChannelsModule,
     PublishingModule,
+    SchedulesModule,
+    AutopilotModule,
+    DashboardModule,
     MonitoringModule,
   ],
   providers: [

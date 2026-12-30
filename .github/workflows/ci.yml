@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   backend:
-    name: Backend (lint, build, unit tests, start the API)
+    name: Backend (lint, build, unit tests, Postman)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -51,11 +51,14 @@ jobs:
       - run: npm test
       - name: Migrate and seed the database
         run: npm run migration:run && npm run seed
+      - name: Security tests (one user attacking another)
+        run: npm run test:e2e
       - name: Start the API
         run: |
           nohup node dist/main.js > api.log 2>&1 &
-          for i in $(seq 1 30); do curl -sf http://localhost:3000/api/health/ready && break; sleep 1; done
-          curl -sf http://localhost:3000/api/health/ready
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/api/health && break; sleep 1; done
+      - name: Run the Postman collection
+        run: npm run test:api
       - name: API log
         if: failure()
         run: cat api.log

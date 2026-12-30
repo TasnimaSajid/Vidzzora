@@ -1,0 +1,1 @@
+{ "extends": "./tsconfig.json", "include": [], "files": ["src/presets/presets.service.ts", "src/presets/built-in-presets.ts", "src/database/seed.ts", "src/projects/projects.service.ts", "src/scripts/gemini-script.provider.ts", "src/render/engine/engine-client.ts"] }
