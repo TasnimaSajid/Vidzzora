@@ -15,6 +15,8 @@ import { PlansModule } from './plans/plans.module';
 import { SettingsModule } from './settings/settings.module';
 import { PresetsModule } from './presets/presets.module';
 import { ProjectsModule } from './projects/projects.module';
+import { ChannelsModule } from './channels/channels.module';
+import { PublishingModule } from './publishing/publishing.module';
 import { MonitoringModule } from './monitoring/monitoring.module';
 
 @Module({
@@ -34,6 +36,8 @@ import { MonitoringModule } from './monitoring/monitoring.module';
     PlansModule,
     PresetsModule,
     ProjectsModule,
+    ChannelsModule,
+    PublishingModule,
     MonitoringModule,
   ],
   providers: [

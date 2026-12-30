@@ -10,8 +10,8 @@ The code is being added to this repository in parts.
 | 2. Login, roles, users and activity log | added |
 | 3. Projects, scenes and script writing | added |
 | 4. Video engine (Python) | added |
-| 5. YouTube channels and uploads | next |
-| 6. Rendering, pictures, voices, schedules, API tests | planned |
+| 5. YouTube channels and uploads | added |
+| 6. Rendering, pictures, voices, schedules, API tests | next |
 | 7. React frontend | planned |
 | 8. Deployment | planned |
 
