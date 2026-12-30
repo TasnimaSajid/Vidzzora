@@ -1,0 +1,42 @@
+# Two addresses:
+#   :8080              the site. Only the Cloudflare Tunnel reaches it, inside Docker's own network.
+#   files.YOUR-DOMAIN  the videos, straight from this server, because Cloudflare's free plan does not carry
+#                      video. Caddy gets and renews its HTTPS certificate by itself.
+
+import site.caddy
+
+:8080 {
+	# A finished video, and the films of the landing page.
+	@video path_regexp ^(/api/projects/[^/]+/media/video|/.+\.mp4)$
+	redir @video https://{$FILES_DOMAIN}{uri} 302
+
+	import site
+}
+
+{$FILES_DOMAIN} {
+	import safe
+	# Nothing but videos: the login, the admin pages and the rest of the API cannot be reached around Cloudflare here.
+	@finished {
+		method GET HEAD
+		path_regexp ^/api/projects/[^/]+/media/video$
+	}
+	handle @finished {
+		reverse_proxy backend:3000 {
+			transport http {
+				keepalive 60s
+			}
+		}
+	}
+	@film {
+		method GET HEAD
+		path *.mp4
+	}
+	handle @film {
+		root * /srv
+		header Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}

@@ -3,10 +3,12 @@ name: CI
 on:
   push:
   pull_request:
+  # Once a week too, because a package can become unsafe without a change here.
+  schedule:
+    - cron: '0 6 * * 1'
 
 permissions:
   contents: read
-
 
 jobs:
   backend:
@@ -62,6 +64,64 @@ jobs:
       - name: API log
         if: failure()
         run: cat api.log
+
+  browser:
+    name: Browser (phone, tablet, desktop, slow internet, accessibility)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: vidzzora
+          POSTGRES_PASSWORD: vidzzora
+          POSTGRES_DB: vidzzora
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U vidzzora"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USER: vidzzora
+      DB_PASSWORD: vidzzora
+      DB_NAME: vidzzora
+      # CI-only values, not real secrets.
+      JWT_SECRET: ci-only-secret-not-used-anywhere-else
+      TOKEN_ENCRYPTION_KEY: 0000000000000000000000000000000000000000000000000000000000000000
+      ENGINE_MODE: fake
+      SCRIPT_PROVIDER: fake
+      YOUTUBE_MODE: fake
+      CORS_ORIGIN: http://localhost:4173
+      BASE_URL: http://localhost:4173
+      VITE_API_URL: /api
+      VITE_SITE_URL: http://localhost:4173
+      API_ADDRESS: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci && npm run build && npm run migration:run && npm run seed
+        working-directory: backend
+      - run: npm ci && npm run build && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Start the app
+        run: |
+          (cd backend && NODE_ENV=test nohup node dist/main.js > ../api.log 2>&1 &)
+          (cd frontend && nohup npx vite preview --port 4173 --strictPort > ../web.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:4173/api/health/ready && break; sleep 1; done
+      - name: Smoke test
+        run: node scripts/smoke.mjs http://localhost:4173
+      - name: Browser tests
+        run: npm run test:browser
+        working-directory: frontend
+      - name: Logs
+        if: failure()
+        run: cat api.log web.log
 
   packages:
     name: Packages with known security problems

@@ -1,0 +1,116 @@
+# Vidzzora on a public server. Started by deploy/setup.sh, which also writes deploy/.env.
+# The site goes through a Cloudflare Tunnel. Only the videos (files.YOUR-DOMAIN) are served from ports 80 and 443;
+# everything else talks over Docker's own network.
+name: vidzzora
+x-logs: &logs
+  driver: json-file
+  options: { max-size: 10m, max-file: '5' }
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args: { SITE_URL: 'https://${DOMAIN}', FILES_URL: 'https://files.${DOMAIN}', HIDDEN: '${STAGING:-}' }
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    environment:
+      FILES_DOMAIN: files.${DOMAIN}
+    volumes: [caddy:/data]
+    depends_on: [backend]
+    security_opt: ['no-new-privileges:true']
+    logging: *logs
+
+  # Cloudflare's end of the site. In Cloudflare, the tunnel's service address is http://web:8080
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on: [web]
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+    logging: *logs
+
+  backend:
+    build: { context: .., dockerfile: deploy/backend.Dockerfile }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      TRUST_PROXY: 1
+      CORS_ORIGIN: https://${DOMAIN}
+      GOOGLE_REDIRECT_URI: https://${DOMAIN}/api/channels/youtube/callback
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: vidzzora
+      DB_NAME: vidzzora
+      ENGINE_MODE: http
+      YOUTUBE_MODE: live
+      VF_API_URL: http://engine:8765/api/v1
+      VF_ENGINE_DIR: /engine
+      BACKUP_STATUS_FILE: /status/last-backup
+    volumes: ['engine-data:/engine/data:ro', 'backup-status:/status:ro']
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/api/health/ready').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+    depends_on:
+      db: { condition: service_healthy }
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+    logging: *logs
+
+  engine:
+    build: { context: ../engine }
+    restart: unless-stopped
+    environment:
+      VF_API_HOST: 0.0.0.0
+      VF_ENCODER: libx264
+      VF_FFMPEG: ffmpeg
+      VF_FFPROBE: ffprobe
+      VF_API_TOKEN: ${VF_API_TOKEN}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+    volumes: ['engine-data:/app/data', '../engine/models:/app/models:ro']
+    security_opt: ['no-new-privileges:true']
+    logging: *logs
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vidzzora
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: vidzzora
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U vidzzora']
+      interval: 5s
+      retries: 20
+    logging: *logs
+
+  # A copy of the database every day, kept for 14 days in deploy/backups.
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: vidzzora
+      PGPASSWORD: ${DB_PASSWORD}
+      PGDATABASE: vidzzora
+    entrypoint: ['bash', '/backup.sh']
+    volumes: ['./backup.sh:/backup.sh:ro', './backups:/backups', 'backup-status:/status']
+    depends_on:
+      db: { condition: service_healthy }
+    logging: *logs
+
+volumes:
+  pgdata:
+  engine-data:
+  backup-status:
+  caddy:

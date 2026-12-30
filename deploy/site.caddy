@@ -1,0 +1,49 @@
+# The site itself, the same on a server (Caddyfile) and on your own PC (Caddyfile.pc).
+
+(safe) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), geolocation=(), microphone=(self)"
+		-Server
+	}
+}
+
+(site) {
+	import safe
+	request_body {
+		max_size 200MB
+	}
+	handle /api/* {
+		reverse_proxy backend:3000 {
+			# The visitor's own address, which Cloudflare sends along. Without it, all visitors would share one
+			# login limit. It can be trusted because nothing but the tunnel can open this port.
+			header_up X-Forwarded-For {header.Cf-Connecting-Ip}
+			header_up X-Forwarded-Proto https
+			# Shorter than the 75 s in backend/src/main.ts, so a closed connection is never reused.
+			transport http {
+				keepalive 60s
+			}
+		}
+	}
+	handle {
+		root * /srv
+		@built path /assets/*
+		header @built Cache-Control "public, max-age=31536000, immutable"
+		# Pictures, films and fonts keep their names when they change, so browsers ask again after a day.
+		@media path /art/* /landing/* /showcase/* /fonts/* /og.jpg /*.png /favicon.svg
+		header @media Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+		@page not path /assets/* /art/* /landing/* /showcase/* /fonts/* /og.jpg /*.png /favicon.svg
+		header @page Cache-Control "no-cache"
+		# An address of the app gets the app. A missing file gets a real 404, not a page that looks like a file.
+		@app {
+			not path_regexp \.[a-z0-9]{2,5}$
+			not file
+		}
+		rewrite @app /index.html
+		file_server
+	}
+}

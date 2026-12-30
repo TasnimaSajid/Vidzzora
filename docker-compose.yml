@@ -11,5 +11,23 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
+  # Optional: the video engine in a container (ENGINE_RUNNER=docker in backend/.env).
+  # Only reachable from this computer.
+  engine:
+    profiles: ['engine']
+    build: ./engine
+    security_opt: ['no-new-privileges:true']
+    env_file: ./engine/.env
+    environment:
+      VF_API_HOST: 0.0.0.0
+      VF_ENCODER: libx264
+      # Programs inside the container, whatever an earlier run on this PC remembered.
+      VF_FFMPEG: ffmpeg
+      VF_FFPROBE: ffprobe
+    ports:
+      - '127.0.0.1:8765:8765'
+    volumes:
+      - ./engine/data:/app/data
+      - ./engine/models:/app/models
 volumes:
   pgdata:

@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+**/*.bak-*
+**/*.tsbuildinfo
+**/__pycache__
+*.zip
+_scratch
+backups
+deploy/backups
+engine/.venv
+engine/data
+engine/models

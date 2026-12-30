@@ -1,0 +1,8 @@
+# What is different when the site runs on your own PC instead of a server. Used by scripts/online.mjs.
+services:
+  web:
+    build:
+      args: { FILES_URL: '' }
+    command: caddy run --config /etc/caddy/Caddyfile.pc --adapter caddyfile
+    # Nothing on this PC is opened to the network. Visitors come in through the tunnel only.
+    ports: !reset []

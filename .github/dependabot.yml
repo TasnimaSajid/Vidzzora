@@ -1,0 +1,14 @@
+# GitHub looks for updates once a month, and for security fixes at any time. Small ones come together.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ['/backend', '/frontend']
+    schedule: { interval: monthly }
+    groups:
+      small: { update-types: [minor, patch] }
+  - package-ecosystem: pip
+    directory: /engine
+    schedule: { interval: monthly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

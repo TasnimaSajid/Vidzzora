@@ -1,0 +1,7 @@
+# Vidzzora on your own PC. Only the Cloudflare Tunnel reaches it, inside Docker's
+# own network. There is no separate address for videos here, because a home connection has no open door.
+import site.caddy
+
+:8080 {
+	import site
+}
