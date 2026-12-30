@@ -1,0 +1,37 @@
+id: stickman-stories
+niche: Funny what-if stickman stories
+language: en
+voice:
+  provider: kokoro_local
+  voice_id: am_adam
+  speed: 1.0
+image:
+  # No provider here: the configured default is used.
+  # FLUX.2 klein (the Cloudflare default) draws good stick figures itself, so the model draws
+  # them and the engine no longer paints its own on top (that gave two figures per picture,
+  # December 2026). For the old keyless Pollinations model, set `characters: stickman` to go
+  # back to engine-drawn figures (render/stickman.py).
+  characters: model
+  style_prefix: >
+    funny 2D stick figure cartoon, round white heads with simple dot eyes, thin single black
+    line bodies arms and legs, thick black marker lines, flat bright colours, clean simple background
+  direction: "one clear pose, plenty of empty space"
+  style_suffix: "no text, no letters, no logos, no watermarks, no signature"
+  seed: 3301
+  upscale:
+    enabled: false
+captions:
+  font: Montserrat-Bold
+  size: 64
+  colour: "#FFFFFF"
+  outline: 4
+  margin_bottom: 120
+  # Scene titles drop in word by word near the top, clear of the stick figure.
+  title_style: bounce
+music:
+  # Shipped with the engine; see music/*.txt for the licence and credit line.
+  track: music/home.mp3
+  volume_db: -20
+writing:
+  tone: playful, quick, a little absurd
+  banned_phrases: ["in today's video"]

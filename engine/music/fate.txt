@@ -1,0 +1,6 @@
+Track: "Fate" by Tanner Helland
+Source: https://github.com/tannerhelland/free-music
+Licence: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Use allowed anywhere, including monetised YouTube videos, with credit.
+Credit line for the video description: Music: "Fate" by Tanner Helland (CC BY 4.0), https://github.com/tannerhelland/free-music
+Prepared for Vidzzora: re-encoded to 128 kbps MP3 and levelled to -18 LUFS; no other change.

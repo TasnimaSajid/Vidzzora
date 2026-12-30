@@ -1,0 +1,41 @@
+id: storybook
+niche: Hand-drawn animated storybook videos (Ghibli-style picture-book look)
+language: en
+voice:
+  provider: kokoro_local
+  voice_id: bf_emma
+  speed: 1.0
+image:
+  # No provider here: the configured default is used.
+  # The web app's preset sends its own image style, which replaces style_prefix.
+  # Short on purpose: the free Pollinations model (Stable Diffusion 1.5) reads only about 75
+  # tokens, so the lead stays near 15 and leaves the rest for the scene (tested December 2026).
+  style_prefix: >
+    Studio Ghibli anime film still, hand-painted background art, soft natural colours
+  # Added only while the prompt still fits the model's token budget (brands.compose_image_prompt).
+  direction: "expressive faces, soft painted textures, detailed layered background"
+  # Every picture is brightened and given slightly richer colour by the engine (render/finish.py).
+  finish: storybook
+  # Far shots of one person become medium shots: the free model smears a small face.
+  # Places, groups and "full body" shots keep their framing (brands.frame_for_faces).
+  framing: faces-large
+  style_suffix: "no text, no letters, no logos, no watermarks, no signature"
+  seed: 4411
+  upscale:
+    # Optional local sharpener (Real-ESRGAN); skipped with a note when it is not installed.
+    enabled: true
+    model: realesr-animevideov3
+    scale: 2
+captions:
+  font: Montserrat-Bold
+  size: 64
+  colour: "#FFFFFF"
+  outline: 4
+  margin_bottom: 120
+music:
+  # Shipped with the engine; see music/*.txt for the licence and credit line.
+  track: music/home.mp3
+  volume_db: -20
+writing:
+  tone: warm, gentle, vivid, like a bedtime story read aloud
+  banned_phrases: ["in today's video"]

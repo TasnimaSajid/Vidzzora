@@ -9,8 +9,8 @@ The code is being added to this repository in parts.
 | 1. Database: tables, relationships, migrations | added |
 | 2. Login, roles, users and activity log | added |
 | 3. Projects, scenes and script writing | added |
-| 4. Video engine (Python) | next |
-| 5. YouTube channels and uploads | planned |
+| 4. Video engine (Python) | added |
+| 5. YouTube channels and uploads | next |
 | 6. Rendering, pictures, voices, schedules, API tests | planned |
 | 7. React frontend | planned |
 | 8. Deployment | planned |
@@ -30,6 +30,10 @@ npm run build
 npm start                 # API on http://localhost:3000/api
 ```
 
+## Set up the video engine
+
+See [engine/README.md](engine/README.md). It needs Python 3.11 or newer and FFmpeg.
+
 ## Starter accounts (seed data)
 
 | Role | Email | Password |
@@ -45,6 +49,7 @@ cd backend
 npm run lint
 npm run build
 npm test
+cd ../engine && python -m pytest -q
 ```
 
 ## Database

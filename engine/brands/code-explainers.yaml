@@ -1,0 +1,33 @@
+id: code-explainers
+niche: Programming ideas explained
+language: en
+voice:
+  provider: kokoro_local
+  voice_id: am_michael
+  speed: 1.0
+image:
+  # No provider here: the configured default is used.
+  style_prefix: >
+    clean flat vector illustration, dark navy background, neon cyan and magenta accents
+  # Style-specific, so this look doesn't fall back to the shared cinematic direction.
+  direction: "minimal clean shapes, glowing accents"
+  # No image model: every scene is an animated slide drawn by the engine (render/slides.py):
+  # code with the explained lines highlighted and underlined, sorting boxes, flows, stacks.
+  renderer: slides
+  style_suffix: "no text, no letters, no logos, no watermarks, no signature"
+  seed: 9934
+  upscale:
+    enabled: false
+captions:
+  font: Montserrat-Bold
+  size: 64
+  colour: "#D7FF3A"
+  outline: 4
+  margin_bottom: 120
+music:
+  # No music: code videos are narration only (the owner asked for no piano under them).
+  track: ""
+  volume_db: -20
+writing:
+  tone: clear, friendly, exact
+  banned_phrases: ["in today's video"]

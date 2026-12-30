@@ -1,0 +1,30 @@
+id: book-reviews
+niche: Book reviews and big ideas
+language: en
+voice:
+  provider: kokoro_local
+  voice_id: af_heart
+  speed: 1.0
+image:
+  # No provider here: the configured default is used.
+  style_prefix: >
+    realistic cinematic photograph, natural light, shallow depth of field, 35mm film
+  # Style-specific, so this look doesn't fall back to the shared cinematic direction.
+  direction: "realistic detail, soft natural light"
+  style_suffix: "no text, no letters, no logos, no watermarks, no signature"
+  seed: 5512
+  upscale:
+    enabled: false
+captions:
+  font: Montserrat-Bold
+  size: 64
+  colour: "#FFF4D6"
+  outline: 4
+  margin_bottom: 120
+music:
+  # Shipped with the engine; see music/*.txt for the licence and credit line.
+  track: music/home.mp3
+  volume_db: -20
+writing:
+  tone: warm, thoughtful, concrete
+  banned_phrases: ["in today's video"]

@@ -1,0 +1,39 @@
+id: money-stories
+niche: Money and business stories
+language: en
+voice:
+  provider: kokoro_local
+  voice_id: am_michael
+  speed: 1.0
+  measured_wpm:               # words a minute of speech, from vf measure-voice (2026-10-20)
+    "1.00": 164.9
+image:
+  # No provider here: the configured default is used (cloudflare_flux2_klein4b).
+  style_prefix: >
+    flat mid-century editorial illustration, cream, teal and mustard, subtle paper grain
+  # Style-specific, so this look doesn't fall back to the shared cinematic direction.
+  direction: "simple geometric shapes, flat colour"
+  style_suffix: "no text, no letters, no logos, no watermarks"
+  seed: 4217                  # ignored by providers without seed support
+  upscale:                    # Real-ESRGAN pass before pan and zoom; needs `vf doctor` to pass
+    enabled: true
+    model: realesr-animevideov3
+    scale: 2
+captions:
+  font: Montserrat-Bold
+  size: 64
+  colour: "#FFFFFF"
+  outline: 4
+  margin_bottom: 120
+music:
+  # Shipped with the engine; see music/*.txt for the licence and credit line.
+  track: music/hidden-tears.mp3
+  volume_db: -20
+writing:
+  tone: curious, plain-spoken, no hype
+  structures: [mystery-then-explanation, rise-and-fall, three-lessons, myth-versus-fact]
+  banned_phrases: ["in today's video", "you should invest", "guaranteed"]
+  flag_advice: true           # lint rejects advice-style phrasing
+  extra_rules:
+    - Tell stories and explain mechanisms. Never give investment advice.
+    - Every number needs a source.

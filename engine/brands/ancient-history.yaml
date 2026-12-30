@@ -1,0 +1,37 @@
+id: ancient-history
+niche: Ancient history
+language: en
+voice:
+  provider: kokoro_local
+  voice_id: am_michael
+  speed: 0.95
+  measured_wpm:               # words a minute of speech, from vf measure-voice (2026-10-20)
+    "0.95": 159.8
+image:
+  # No provider here: the configured default is used (cloudflare_flux2_klein4b).
+  style_prefix: >
+    ink and wash sketch on aged parchment, sepia tones, cross-hatching
+  direction: "fine detailed linework, atmospheric depth"
+  style_suffix: "no text, no letters, no logos, no watermarks, no signature"
+  seed: 1187                  # ignored by providers without seed support
+  upscale:                    # off: the upscaler strips the parchment and ink texture
+    enabled: false
+captions:
+  font: Montserrat-Bold
+  size: 64
+  colour: "#FFF4D6"
+  outline: 4
+  margin_bottom: 120
+music:
+  # Shipped with the engine; see music/*.txt for the licence and credit line.
+  # Slow string orchestra, 9.8 min, so it rarely loops. Was music/fate.mp3 (solo piano) until
+  # 19 Dec 2026: put that back to undo.
+  track: music/the-weight-of-air.mp3
+  volume_db: -20
+writing:
+  tone: calm, vivid, careful about what is known and what is guessed
+  structures: [a-day-in-the-life, the-last-days-of, how-it-was-built, what-really-happened]
+  banned_phrases: ["in today's video", "historians agree", "nobody knows"]
+  extra_rules:
+    - Source every date and name.
+    - Say so when historians disagree.

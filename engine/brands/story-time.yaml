@@ -1,0 +1,30 @@
+id: story-time
+niche: True and fictional stories with a twist
+language: en
+voice:
+  provider: kokoro_local
+  voice_id: bm_george
+  speed: 1.0
+image:
+  # No provider here: the configured default is used.
+  style_prefix: >
+    cinematic digital painting, dramatic lighting, rich colour, concept art
+  # Style-specific, so this look doesn't fall back to the shared cinematic direction.
+  direction: "dramatic composition, volumetric light"
+  style_suffix: "no text, no letters, no logos, no watermarks, no signature"
+  seed: 7723
+  upscale:
+    enabled: false
+captions:
+  font: Montserrat-Bold
+  size: 64
+  colour: "#FFFFFF"
+  outline: 4
+  margin_bottom: 120
+music:
+  # Shipped with the engine; see music/*.txt for the licence and credit line.
+  track: music/hidden-tears.mp3
+  volume_db: -20
+writing:
+  tone: gripping, vivid, patient
+  banned_phrases: ["in today's video"]
